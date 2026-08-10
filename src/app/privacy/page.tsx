@@ -19,7 +19,8 @@ const sections = [
     body: [
       "Contact form: when you send us a message, we receive the name, email address, area of interest, and message you provide. We use this solely to respond to your inquiry.",
       "Technical data: our hosting provider processes standard request logs (such as IP address and browser type) to serve and secure the site, as any web host does.",
-      "Preferences: your light/dark theme choice is stored locally in your browser (localStorage). It never leaves your device. We do not use tracking cookies or analytics.",
+      "Preferences: your light/dark theme choice is stored locally in your browser (localStorage). It never leaves your device.",
+      "Analytics: we use Vercel Web Analytics to understand aggregate site usage — page views, referrers, and general device and country information. It is cookieless, does not track you across sites, and does not collect personal identifiers.",
     ],
   },
   {
@@ -31,7 +32,7 @@ const sections = [
   {
     title: "Services we rely on",
     body: [
-      "The site runs on Vercel (hosting), contact form email is delivered via Resend, and our mailbox is hosted on Google Workspace. Each processes data only as needed to provide their service to us.",
+      "The site runs on Vercel (hosting and cookieless web analytics), contact form email is delivered via Resend, and our mailbox is hosted on Google Workspace. Each processes data only as needed to provide their service to us.",
     ],
   },
   {
@@ -49,7 +50,7 @@ const sections = [
   {
     title: "Changes",
     body: [
-      "If we change how the site handles data, we will update this page. Last updated: July 16, 2026.",
+      "If we change how the site handles data, we will update this page. Last updated: August 4, 2026.",
     ],
   },
 ];
