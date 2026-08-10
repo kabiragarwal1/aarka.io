@@ -195,7 +195,7 @@ body {
 
 /* Typography */
 .display-xl {
-  font-size: clamp(64px, 12vw, 160px);
+  font-size: clamp(40px, 12vw, 160px);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.92;
@@ -383,4 +383,42 @@ body {
 
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none !important;
+  }
+}
+
+/* ── Focus styles ── */
+:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 0;
+  border-color: var(--accent-indigo);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
