@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -12,7 +12,11 @@ import {
   ArrowRight,
   Send,
   CheckCircle2,
+  Check,
+  Loader2,
 } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const engagements: Record<
   string,
@@ -128,16 +132,58 @@ export default function EngagePage() {
   const dotY = useTransform(scrollYProgress, [0, 1], [0, 40]);
   const glowY3 = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const gotcha = (formData.get("_gotcha") as string) || "";
+
+    const name = (formData.get("name") as string) || "";
+    const email = (formData.get("email") as string) || "";
+
+    const extraFields = ["company", "size", "challenge", "timeline", "type", "skills", "interest", "venture", "stage", "pitch", "model"];
+    const extra: Record<string, string> = {};
+    extraFields.forEach((key) => {
+      const val = (formData.get(key) as string) || "";
+      if (val) extra[key] = val;
+    });
+
+    const messageField = ["challenge", "skills", "pitch", "message"].find((k) => formData.get(k));
+    const message = messageField ? (formData.get(messageField) as string) || "" : "";
+
+    setFormStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, type: data?.title || "", message, _gotcha: gotcha, extra }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      form.reset();
+      setFormStatus("sent");
+      setTimeout(() => setFormStatus("idle"), 5000);
+    } catch {
+      setFormStatus("error");
+      setTimeout(() => setFormStatus("idle"), 6000);
+    }
+  };
+
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--bg)" }}>
-        <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4" style={{ color: "var(--fg-heading)" }}>Not Found</h1>
-          <Link href="/" className="inline-flex items-center gap-2" style={{ color: "var(--accent)" }}>
-            <ArrowLeft size={16} /> Back to Home
-          </Link>
+      <>
+        <Navbar />
+        <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--bg)" }}>
+          <div className="text-center">
+            <h1 className="text-4xl font-bold mb-4" style={{ color: "var(--fg-heading)" }}>Not Found</h1>
+            <Link href="/" className="inline-flex items-center gap-2" style={{ color: "var(--accent)" }}>
+              <ArrowLeft size={16} /> Back to Home
+            </Link>
+          </div>
         </div>
-      </div>
+        <Footer />
+      </>
     );
   }
 
@@ -150,6 +196,8 @@ export default function EngagePage() {
   };
 
   return (
+    <>
+    <Navbar />
     <main ref={ref} className="min-h-screen" style={{ background: "var(--bg)" }}>
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden">
@@ -241,7 +289,25 @@ export default function EngagePage() {
               Fill out the form below and we&apos;ll get back to you within 24 hours.
             </p>
 
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            {formStatus === "sent" ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className="flex flex-col items-center justify-center text-center py-20"
+              >
+                <div className="w-14 h-14 flex items-center justify-center mb-5" style={{ background: "rgba(99,102,241,0.12)" }}>
+                  <Check size={28} style={{ color: "var(--accent-indigo)" }} />
+                </div>
+                <h3 className="text-2xl font-semibold tracking-tight mb-2" style={{ color: "var(--fg-heading)" }}>
+                  Inquiry submitted
+                </h3>
+                <p className="text-sm leading-relaxed max-w-sm" style={{ color: "var(--fg-muted)" }}>
+                  Thank you for reaching out — we will get back to you within 24 hours.
+                </p>
+              </motion.div>
+            ) : (
+            <form className="space-y-5" onSubmit={handleFormSubmit}>
               {data.formFields.map((field) => (
                 <div key={field.name}>
                   <label htmlFor={field.name} className="block text-sm font-medium mb-1.5" style={{ color: "var(--fg-heading)" }}>
@@ -252,15 +318,16 @@ export default function EngagePage() {
                       id={field.name}
                       name={field.name}
                       rows={4}
+                      required={field.name === "challenge" || field.name === "skills" || field.name === "pitch" || field.name === "message"}
                       placeholder={field.placeholder}
-                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 transition-all"
                       style={inputStyle}
                     />
                   ) : field.type === "select" ? (
                     <select
                       id={field.name}
                       name={field.name}
-                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-all appearance-none"
+                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 transition-all appearance-none"
                       style={inputStyle}
                     >
                       <option value="">{field.placeholder}</option>
@@ -273,23 +340,40 @@ export default function EngagePage() {
                       id={field.name}
                       name={field.name}
                       type={field.type}
+                      required={field.name === "name" || field.name === "email"}
                       placeholder={field.placeholder}
-                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 transition-all"
                       style={inputStyle}
                     />
                   )}
                 </div>
               ))}
+              {/* Honeypot — hidden from humans, catches bots */}
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity mt-4"
+                disabled={formStatus === "sending"}
+                className="w-full py-3.5 rounded-xl text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity mt-4 disabled:opacity-60"
                 style={{ background: `linear-gradient(to right, var(--accent-rose), var(--accent-indigo), var(--accent-blue))` }}
               >
-                <Send size={16} />
-                Submit Inquiry
+                {formStatus === "sending" ? (
+                  <><Loader2 size={16} className="animate-spin" /> Sending...</>
+                ) : (
+                  <><Send size={16} /> Submit Inquiry</>
+                )}
               </button>
+              {formStatus === "error" && (
+                <p className="text-sm text-center" style={{ color: "var(--fg-muted)" }}>
+                  Something went wrong. Please email{" "}
+                  <a href="mailto:kabir@aarka.io" className="underline" style={{ color: "var(--accent-indigo)" }}>
+                    kabir@aarka.io
+                  </a>{" "}
+                  directly.
+                </p>
+              )}
             </form>
+            )}
 
             <p className="text-xs text-center mt-6" style={{ color: "var(--fg-dim)" }}>
               Or email us directly at{" "}
@@ -324,5 +408,7 @@ export default function EngagePage() {
         </div>
       </section>
     </main>
+    <Footer />
+    </>
   );
 }
