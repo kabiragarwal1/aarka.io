@@ -265,7 +265,7 @@ export default function Journey() {
   return (
     <section id="journey" ref={sectionRef} className="relative bg-[var(--bg)] md:h-[300vh]">
       {/* Intro text — mobile flow; desktop renders it inside the sticky column */}
-      <div className="md:hidden pt-24 px-6">
+      <div className="md:hidden pt-16 px-6">
         <div className="max-w-7xl mx-auto">{intro}</div>
       </div>
 
@@ -316,7 +316,7 @@ export default function Journey() {
       </div>
 
       {/* Stacked cards — mobile */}
-      <div className="md:hidden pt-10 px-6 pb-24">
+      <div className="md:hidden pt-8 px-6 pb-16">
         <div className="space-y-6">
           {timeline.map((item, i) => (
             <motion.div

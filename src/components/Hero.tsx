@@ -42,7 +42,7 @@ export default function Hero() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-end">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

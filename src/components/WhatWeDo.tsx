@@ -105,14 +105,14 @@ export default function WhatWeDo() {
   return (
     <section id="ventures" ref={ref} className="relative overflow-hidden">
       {/* ── Ventures subsection ── */}
-      <div className="relative z-10 py-24 lg:py-32" style={{ background: "var(--bg)" }}>
+      <div className="relative z-10 py-16 md:py-24 lg:py-32" style={{ background: "var(--bg)" }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="mb-20"
+            className="mb-12 lg:mb-20"
           >
             <span className="label-mono mb-4 block" style={{ color: "var(--accent-indigo)" }}>
               What We Build
@@ -142,7 +142,7 @@ export default function WhatWeDo() {
                     {venture.number}
                   </span>
 
-                  <div className={`relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-16 py-16 lg:py-24 ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
+                  <div className={`relative z-10 grid lg:grid-cols-2 gap-8 lg:gap-16 py-12 lg:py-24 ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
                     <div className={`${i % 2 === 1 ? "lg:order-2" : ""} border-l-4 pl-6 lg:pl-8`} style={{ borderColor: "var(--accent-indigo)" }}>
                       <div className="flex items-center gap-3 mb-6">
                         <span className="label-mono" style={{ color: "var(--accent-indigo)" }}>
@@ -218,14 +218,14 @@ export default function WhatWeDo() {
       </div>
 
       {/* ── Services subsection ── */}
-      <div id="services" className="relative z-10 py-24 lg:py-32" style={{ background: "var(--bg)" }}>
+      <div id="services" className="relative z-10 py-16 md:py-24 lg:py-32" style={{ background: "var(--bg)" }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="mb-16"
+            className="mb-10 lg:mb-16"
           >
             <span className="label-mono mb-4 block" style={{ color: "var(--accent-indigo)" }}>
               Through AARKA

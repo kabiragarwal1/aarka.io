@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 const RECIPIENT = "kabir@aarka.io";
 const TIMEOUT_MS = 10_000;
 
-type Submission = { name: string; email: string; type: string; message: string };
+type Submission = { name: string; email: string; type: string; message: string; extra?: Record<string, string> };
 
 /* Preferred transport — reliable, requires RESEND_API_KEY env var on Vercel. */
 async function resendAttempt(s: Submission, apiKey: string, from: string): Promise<boolean> {
@@ -16,7 +16,7 @@ async function resendAttempt(s: Submission, apiKey: string, from: string): Promi
       to: [RECIPIENT],
       reply_to: s.email,
       subject: `[AARKA] ${s.type || "Inquiry"} from ${s.name}`,
-      text: `Name: ${s.name}\nEmail: ${s.email}\nInterest: ${s.type || "Not specified"}\n\n${s.message}`,
+      text: `Name: ${s.name}\nEmail: ${s.email}\nInterest: ${s.type || "Not specified"}\n\n${s.message}${s.extra ? "\n\n--- Additional Details ---\n" + Object.entries(s.extra).map(([k, v]) => `${k}: ${v}`).join("\n") : ""}`,
     }),
   });
   if (!res.ok) {
@@ -43,7 +43,7 @@ async function sendViaFormSubmit(s: Submission): Promise<boolean> {
     name: s.name,
     email: s.email,
     interest: s.type || "Not specified",
-    message: s.message,
+    message: s.message + (s.extra ? "\n\n--- Additional Details ---\n" + Object.entries(s.extra).map(([k, v]) => `${k}: ${v}`).join("\n") : ""),
     _subject: `[AARKA] ${s.type || "Inquiry"} from ${s.name}`,
     _template: "table",
   });
@@ -62,17 +62,17 @@ async function sendViaFormSubmit(s: Submission): Promise<boolean> {
 }
 
 export async function POST(req: Request) {
-  let body: Partial<Submission> & { company?: string };
+  let body: Partial<Submission> & { _gotcha?: string; extra?: Record<string, string> };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { name = "", email = "", type = "", message = "", company } = body;
+  const { name = "", email = "", type = "", message = "", _gotcha, extra } = body;
 
   // Honeypot field filled in → bot. Pretend success so it doesn't retry.
-  if (company) {
+  if (_gotcha) {
     return NextResponse.json({ ok: true });
   }
 
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Field too long" }, { status: 400 });
   }
 
-  const submission: Submission = { name, email, type, message };
+  const submission: Submission = { name, email, type, message, extra };
 
   try {
     const apiKey = process.env.RESEND_API_KEY;

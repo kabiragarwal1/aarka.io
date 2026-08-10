@@ -61,7 +61,7 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-12 pb-24">
         <Link
           href="/"
-          className="label-mono inline-block mb-16 transition-colors hover:text-[var(--accent-indigo)]"
+          className="label-mono inline-block mb-10 lg:mb-16 transition-colors hover:text-[var(--accent-indigo)]"
           style={{ color: "var(--fg-dim)" }}
         >
           &larr; AARKA
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
         <span className="label-mono mb-4 block" style={{ color: "var(--accent-indigo)" }}>
           Legal
         </span>
-        <h1 className="display-lg mb-16" style={{ color: "var(--fg-heading)" }}>
+        <h1 className="display-lg mb-10 lg:mb-16" style={{ color: "var(--fg-heading)" }}>
           Privacy <span className="gradient-text">Policy</span>
         </h1>
 

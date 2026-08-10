@@ -20,8 +20,8 @@ export default function About() {
       className="relative overflow-hidden"
       style={{ background: "var(--section-warm)", borderTop: "1px solid var(--divider)", borderBottom: "1px solid var(--divider)" }}
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-        <div className="grid lg:grid-cols-5 gap-16 lg:gap-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24 lg:py-32">
+        <div className="grid lg:grid-cols-5 gap-10 lg:gap-12">
           {/* Left — name + monogram */}
           <motion.div
             className="lg:col-span-2"

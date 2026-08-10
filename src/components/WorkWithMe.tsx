@@ -76,13 +76,13 @@ function WorkRow({ model }: { model: typeof engagementModels[0] }) {
 export default function WorkWithMe() {
   return (
     <section id="work-with-us" className="relative overflow-hidden" style={{ background: "var(--section-warm)" }}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10 lg:mb-16"
         >
           <h2 className="display-xl text-stroke" style={{ color: "transparent" }}>
             WORK WITH US

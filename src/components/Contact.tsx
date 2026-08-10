@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { track } from "@vercel/analytics";
 import { Send, Check, Loader2 } from "lucide-react";
 
 /* ── Contact Form ── */
@@ -28,11 +29,13 @@ function ContactForm({ inputStyle, preselected }: { inputStyle: React.CSSPropert
         body: JSON.stringify({ name, email, type, message, _gotcha: gotcha }),
       });
       if (!res.ok) throw new Error("Request failed");
+      track("contact_form_submitted", { interest: type || "unspecified" });
       form.reset();
       setInterest("");
       setStatus("sent");
       setTimeout(() => setStatus("idle"), 5000);
     } catch {
+      track("contact_form_error");
       setStatus("error");
       setTimeout(() => setStatus("idle"), 6000);
     }
@@ -140,7 +143,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative py-24 lg:py-32 overflow-hidden" style={{ background: "var(--section-warm)" }}>
+    <section id="contact" ref={ref} className="relative py-16 md:py-24 lg:py-32 overflow-hidden" style={{ background: "var(--section-warm)" }}>
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -189,14 +192,14 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        <div className="border-t mb-16" style={{ borderColor: "var(--divider)" }} />
+        <div className="border-t mb-10 lg:mb-16" style={{ borderColor: "var(--divider)" }} />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-2xl mx-auto p-8"
+          className="max-w-2xl mx-auto p-6 sm:p-8"
           style={{ border: "1px solid var(--card-border)", background: "var(--card-bg)" }}
         >
           <ContactForm key={preselected} inputStyle={inputStyle} preselected={preselected} />
